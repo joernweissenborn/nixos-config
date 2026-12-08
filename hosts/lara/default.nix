@@ -17,7 +17,6 @@
     ../../os/services/pipewire/default.nix
     ../../os/services/ssh/default.nix
     ../../os/services/gpg2
-    ../../os/services/onedrive
     ../../modules/desktop/gnome/default.nix # Keep GNOME available
     ../../modules/desktop/hyprland/default.nix
   ];

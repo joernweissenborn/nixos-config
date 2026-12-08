@@ -10,6 +10,8 @@ In this file, "I", "me", and "my" refer to Jörn, the user; "you" refers to the 
 - Before starting a TODO task, give me a one- or two-sentence overview of the planned changes and affected packages or modules, then wait for my approval. Do not restate the TODO; use your judgment to include only what matters for approving the approach and scope.
 
 - Validate according to the risk and scope of the change. Be thorough where behavior, correctness, or integration could be affected, but avoid redundant checks and validation rituals. Every check should address a concrete concern; running more commands is not automatically better validation. Keep validation reporting useful and concise.
+- Prefer short, single-purpose terminal commands over batching unrelated steps into a script, so I can follow each step and its result. If a script is clearer than separate commands, explain why and what it will do before running it.
+- Use the editor's file-editing tools rather than terminal commands or scripts to edit files. If a scripted edit is warranted, explain why and what it will change before running it.
 
 ## Clarification and interviews
 

@@ -1,8 +1,0 @@
-{ ... }:
-{
-  services = {
-    onedrive = {
-      enable = true;
-    };
-  };
-}

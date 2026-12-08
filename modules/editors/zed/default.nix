@@ -93,6 +93,8 @@
       agent = {
         sidebar_side = "right";
         dock = "right";
+        flexible = true;
+        limit_content_width = false;
         default_model = {
           effort = "high";
           enable_thinking = true;
@@ -108,11 +110,21 @@
               default = "confirm";
               always_allow = [
                 { pattern = "^cargo\\s+(build|test|check)"; }
-                { pattern = "^git\\s+(status|log|diff)"; }
+                {
+                  pattern =
+                    "^git\\s+(?:(?:--no-pager|--no-optional-locks)\\s+)*"
+                    + "(?:(?:status|log|diff|merge-base|ls-files|rev-list)(?:\\s|$)"
+                    + "|branch\\s+--all\\s+--list(?:\\s+'[\\w./*?][\\w./*?-]*')*\\s*$"
+                    + "|remote\\s+(?:-v|get-url\\s+[\\w./][\\w./-]*)\\s*$"
+                    + "|worktree\\s+list(?:\\s+--porcelain)?\\s*$)";
+                }
                 { pattern = "^cd\\s"; }
                 { pattern = "^git\\s+add\\s.+&&\\s*pre-commit"; }
                 { pattern = "(^|&&\\s*)go\\s+(build|test)"; }
-                { pattern = "(^|&&\\s*)uv\\s+pytest"; }
+                { pattern = "^go[ \\t]+env[ \\t]+GOROOT[ \\t]+GOVERSION[ \\t]*$"; }
+                { pattern = "^mkdocs\\s+build\\s+--strict\\s*$"; }
+                { pattern = "^nix-unit(?:\\s|$)"; }
+                { pattern = "(^|&&\\s*)uv\\s+run\\s+(?:--no-sync\\s+)?pytest(?:\\s|$)"; }
               ];
               always_deny = [
                 { pattern = "rm\\s+-rf\\s+(/|~)"; }
